@@ -1,0 +1,25 @@
+// Public + employee: light, teal. Admin: dark slate + amber (see .admin-shell in layout.scss).
+$teal-700: #0f766e;
+$teal-600: #0d9488;
+$teal-50: #f0fdfa;
+$ink: #0f172a;
+$ink-soft: #475569;
+$line: #e2e8f0;
+$paper: #ffffff;
+$canvas: #f8fafc;
+$warn: #d97706;
+$danger: #dc2626;
+$ok: #16a34a;
+
+$admin-bg: #0b1220;
+$admin-panel: #111a2e;
+$admin-line: #22304d;
+$admin-amber: #f59e0b;
+$admin-text: #e2e8f0;
+
+$radius: 14px;
+$shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 8px 24px rgba(15, 23, 42, 0.06);
+$mobile: 500px;
+$tablet: 900px;

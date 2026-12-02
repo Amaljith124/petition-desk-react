@@ -1,0 +1,18 @@
+@import '../../styles/variables.scss';
+.data-table {
+    .data-table-scroll {
+        overflow-x: auto;
+    }
+    .clickable {
+        cursor: pointer;
+    }
+    .stagger-rows > tr {
+        animation: fade-up 0.35s ease both;
+    }
+    .data-table-empty {
+        text-align: center;
+        color: $ink-soft;
+        padding: 24px 0;
+        margin: 0;
+    }
+}

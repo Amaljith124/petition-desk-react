@@ -1,0 +1,18 @@
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--chip-color);
+    background: color-mix(in srgb, var(--chip-color) 12%, white);
+    white-space: nowrap;
+    .status-chip-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--chip-color);
+    }
+}

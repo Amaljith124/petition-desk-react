@@ -1,0 +1,223 @@
+@import '../../styles/variables.scss';
+@import '../../styles/responsive.scss';
+
+// ---- public ----
+.public-shell {
+    min-height: 100%;
+    .public-bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 24px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid $line;
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.92rem;
+            @include mobile {
+                display: none;
+            }
+            a {
+                text-decoration: none;
+                color: $ink-soft;
+                font-weight: 500;
+                transition: color 0.2s;
+                &:hover,
+                &.active {
+                    color: $teal-700;
+                }
+            }
+            .staff-link {
+                padding: 6px 14px;
+                border: 1px solid $teal-700;
+                border-radius: 999px;
+                color: $teal-700;
+            }
+        }
+    }
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    color: $ink;
+    .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 0.8rem;
+        background: linear-gradient(135deg, $teal-600, $teal-700);
+    }
+}
+
+// ---- employee ----
+.employee-shell {
+    .employee-bar {
+        background: rgba(255, 255, 255, 0.9) !important;
+        color: $ink !important;
+        border-bottom: 1px solid $line;
+        backdrop-filter: blur(8px);
+        .employee-avatar {
+            background: $teal-700;
+            width: 34px;
+            height: 34px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+        .employee-who {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            margin-right: 8px;
+            font-size: 0.85rem;
+            span {
+                color: $ink-soft;
+                font-size: 0.75rem;
+            }
+            @include mobile {
+                display: none;
+            }
+        }
+    }
+    .employee-menu {
+        padding: 16px 12px;
+        .brand {
+            padding: 4px 8px 18px;
+        }
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 12px;
+                border-radius: 10px;
+                text-decoration: none;
+                color: $ink-soft;
+                font-weight: 500;
+                transition:
+                    background 0.2s,
+                    color 0.2s,
+                    transform 0.2s;
+                &:hover {
+                    background: $teal-50;
+                    transform: translateX(2px);
+                }
+                &.active {
+                    background: $teal-50;
+                    color: $teal-700;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}
+
+// ---- admin: dark slate + amber, permanent ribbon ----
+.admin-shell {
+    min-height: 100vh;
+    background: $admin-bg;
+    color: $admin-text;
+    .admin-ribbon {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1300;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #1a1203;
+        background: repeating-linear-gradient(45deg, $admin-amber, $admin-amber 14px, #fbbf24 14px, #fbbf24 28px);
+    }
+    .admin-top {
+        position: fixed;
+        top: 28px;
+        left: 0;
+        right: 0;
+        z-index: 1200;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        background: $admin-panel;
+        border-bottom: 1px solid $admin-line;
+        .admin-spacer {
+            flex: 1;
+        }
+    }
+    .admin-menu {
+        padding: 16px 12px;
+        background: $admin-panel;
+        height: 100%;
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 8px 18px;
+            font-weight: 700;
+            .admin-badge {
+                padding: 2px 8px;
+                border-radius: 6px;
+                font-size: 0.7rem;
+                letter-spacing: 0.1em;
+                background: $admin-amber;
+                color: #1a1203;
+            }
+        }
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 12px;
+                border-radius: 8px;
+                text-decoration: none;
+                color: #94a3b8;
+                font-weight: 500;
+                border-left: 3px solid transparent;
+                transition:
+                    background 0.2s,
+                    color 0.2s;
+                &:hover {
+                    background: rgba(245, 158, 11, 0.08);
+                    color: $admin-text;
+                }
+                &.active {
+                    background: rgba(245, 158, 11, 0.14);
+                    color: $admin-amber;
+                    border-left-color: $admin-amber;
+                }
+            }
+        }
+    }
+    .card {
+        background: $admin-panel;
+        border-color: $admin-line;
+        box-shadow: none;
+    }
+    .page-sub {
+        color: #94a3b8;
+    }
+}

@@ -1,0 +1,35 @@
+# Whole stack. Lives in the React project folder; the build contexts point at the two sibling project folders.
+# Run from this folder:  docker compose up -d postgres  (see the React spec §7.2 for the first-run steps)
+services:
+  postgres:
+    image: pgvector/pgvector:pg16        # Postgres with the vector extension
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: petition_desk
+    volumes: [ "pgdata:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d petition_desk" ]
+      interval: 5s
+      retries: 10
+
+  node:
+    build: ../petition-node-server
+    env_file: ../petition-node-server/.env
+    environment: { DB_HOST: postgres, AI_SERVER_URL: "http://fastapi:8000" }
+    depends_on: { postgres: { condition: service_healthy } }
+    ports: [ "4000:4000" ]
+
+  fastapi:
+    build: ../petition-fast-api-server
+    env_file: ../petition-fast-api-server/.env
+    environment: { DB_HOST: postgres, NODE_API_URL: "http://node:4000" }
+    depends_on: [ node ]
+    ports: [ "8000:8000" ]
+
+  web:
+    build: .
+    depends_on: [ node ]
+    ports: [ "3000:80" ]
+
+volumes:
+  pgdata:
