@@ -23,6 +23,7 @@ export default function AdminLayout() {
     const menu = (
         <div className="admin-menu">
             <div className="admin-brand">
+                <img className="admin-logo" src={`${process.env.PUBLIC_URL}/logo.svg`} alt="" />
                 <span className="admin-badge">{t.admin.ribbon}</span>
                 {t.appName}
             </div>

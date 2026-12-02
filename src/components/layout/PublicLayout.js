@@ -10,7 +10,7 @@ export default function PublicLayout() {
         <div className="public-shell">
             <header className="public-bar">
                 <Link to="/" className="brand">
-                    <span className="brand-mark">PD</span>
+                    <img className="brand-mark" src={`${process.env.PUBLIC_URL}/logo.svg`} alt="" />
                     {t.appName}
                 </Link>
                 <nav>

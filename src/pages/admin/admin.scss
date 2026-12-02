@@ -31,6 +31,10 @@
         border: 1px solid $admin-line;
         border-top: 3px solid $admin-amber;
         border-radius: 12px;
+        .admin-logo {
+            width: 48px;
+            height: 48px;
+        }
         h2 {
             margin: 0;
         }

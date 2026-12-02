@@ -25,7 +25,7 @@ export default function EmployeeLayout() {
     const menu = (
         <div className="employee-menu">
             <div className="brand">
-                <span className="brand-mark">PD</span>
+                <img className="brand-mark" src={`${process.env.PUBLIC_URL}/logo.svg`} alt="" />
                 {t.appName}
             </div>
             <nav className="stagger">

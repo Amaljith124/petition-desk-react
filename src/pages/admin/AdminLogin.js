@@ -43,6 +43,7 @@ export default function AdminLogin() {
             <div className="admin-login-page">
                 <div className="admin-login-stripe">{Text[defaultLanguage].admin.ribbon}</div>
                 <form className="admin-login-card fade-up" onSubmit={signIn}>
+                    <img className="admin-logo" src={`${process.env.PUBLIC_URL}/logo.svg`} alt="" />
                     <h2>{t.adminTitle}</h2>
                     <p>{t.adminSubtitle}</p>
                     <TextField

@@ -41,7 +41,7 @@ export default function Login() {
     return (
         <div className="login-page">
             <form className="login-card card fade-up" onSubmit={signIn}>
-                <span className="brand-mark">PD</span>
+                <img className="brand-mark" src={`${process.env.PUBLIC_URL}/logo.svg`} alt="" />
                 <h2>{t.title}</h2>
                 <p>{t.subtitle}</p>
                 <TextField
