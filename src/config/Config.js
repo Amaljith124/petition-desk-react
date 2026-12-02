@@ -13,11 +13,13 @@ function getEnvironment() {
     }
 }
 
+// A hosted build (Cloudflare Pages) sets REACT_APP_SERVER_URL; it wins over the environment switch above.
 module.exports = {
     serverUrl:
-        getEnvironment() === PROD
+        process.env.REACT_APP_SERVER_URL ||
+        (getEnvironment() === PROD
             ? 'https://api.example.com'
             : getEnvironment() === DEV
               ? 'https://dev-api.example.com'
-              : 'http://localhost:4000'
+              : 'http://localhost:4000')
 };
