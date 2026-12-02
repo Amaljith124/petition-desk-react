@@ -8,6 +8,7 @@ import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import BadgeIcon from '@mui/icons-material/Badge';
 import FlagIcon from '@mui/icons-material/Flag';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import QueueIcon from '@mui/icons-material/Queue';
 
 // Menu icon name (constants/data.js) -> component.
 export const menuIcons = {
@@ -20,5 +21,6 @@ export const menuIcons = {
     AccountTree: AccountTreeIcon,
     Badge: BadgeIcon,
     Flag: FlagIcon,
-    AdminPanelSettings: AdminPanelSettingsIcon
+    AdminPanelSettings: AdminPanelSettingsIcon,
+    Queue: QueueIcon
 };

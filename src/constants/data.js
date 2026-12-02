@@ -51,7 +51,8 @@ export const adminMenu = [
     { key: 'statuses', path: '/admin/manage/statuses', icon: 'Flag' },
     { key: 'adminUsers', path: '/admin/manage/admin-users', icon: 'AdminPanelSettings' },
     { key: 'petitions', path: '/admin/petitions', icon: 'Description' },
-    { key: 'sessions', path: '/admin/sessions', icon: 'Forum' }
+    { key: 'sessions', path: '/admin/sessions', icon: 'Forum' },
+    { key: 'jobs', path: '/admin/jobs', icon: 'Queue' }
 ];
 
 // Admin "manage" screens. One config per entity drives AdminEntity.js.

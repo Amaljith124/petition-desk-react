@@ -22,6 +22,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminEntity from './pages/admin/AdminEntity';
 import AdminPetitions from './pages/admin/AdminPetitions';
 import AdminSessions from './pages/admin/AdminSessions';
+import AdminJobs from './pages/admin/AdminJobs';
 import ErrorPage from './pages/error/ErrorPage';
 import NotFound from './pages/error/NotFound';
 
@@ -90,6 +91,7 @@ export default function App() {
                         <Route path="manage/:entity" element={<AdminEntity />} />
                         <Route path="petitions" element={<AdminPetitions />} />
                         <Route path="sessions" element={<AdminSessions />} />
+                        <Route path="jobs" element={<AdminJobs />} />
                     </Route>
                 </Route>
 

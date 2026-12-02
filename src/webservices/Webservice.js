@@ -55,7 +55,10 @@ const relativeUrl = {
     adminPetitionGet: 'admin/petition/get',
     adminPetitionRequeue: 'admin/petition/requeue',
     adminSessionGetAll: 'admin/session/get-all',
-    adminSessionGetLogs: 'admin/session/get-logs'
+    adminSessionGetLogs: 'admin/session/get-logs',
+    adminJobGetAll: 'admin/job/get-all',
+    adminJobGetSummary: 'admin/job/get-summary',
+    adminJobGet: 'admin/job/get'
 };
 
 const refreshPath = { employee: relativeUrl.employeeRefresh, admin: relativeUrl.adminRefresh };
@@ -255,3 +258,8 @@ export const adminSessionGetLogsRequest = (sessionId) =>
     dataRequest(relativeUrl.adminSessionGetLogs, { sessionId }, 'admin', 'adminSessionGetLogsRequest');
 
 export const getServerUrl = () => Config.serverUrl;
+export const adminJobGetAllRequest = (filters) =>
+    dataRequest(relativeUrl.adminJobGetAll, filters, 'admin', 'adminJobGetAllRequest');
+export const adminJobGetSummaryRequest = () =>
+    dataRequest(relativeUrl.adminJobGetSummary, {}, 'admin', 'adminJobGetSummaryRequest');
+export const adminJobGetRequest = (jobId) => dataRequest(relativeUrl.adminJobGet, { jobId }, 'admin', 'adminJobGetRequest');

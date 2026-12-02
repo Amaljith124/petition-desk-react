@@ -98,3 +98,109 @@
         white-space: pre-wrap;
     }
 }
+
+// ---- admin dark theme: overrides for components styled for the light theme ----
+.admin-shell {
+    .chats-grid .chat-readonly .log-line {
+        color: $admin-text;
+        &.log-bot {
+            background: rgba(148, 163, 184, 0.14);
+        }
+        &.log-me {
+            background: rgba(245, 158, 11, 0.16);
+        }
+        small {
+            color: #94a3b8;
+        }
+    }
+    .data-table .data-table-empty {
+        color: #94a3b8;
+    }
+}
+
+// ---- admin background jobs page ----
+.job-state {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #e2e8f0;
+    color: #334155;
+    &.job-state-created {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+    &.job-state-retry {
+        background: #fef3c7;
+        color: #b45309;
+    }
+    &.job-state-active {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+    &.job-state-completed {
+        background: #dcfce7;
+        color: #15803d;
+    }
+    &.job-state-failed,
+    &.job-state-expired {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+}
+.job-tiles {
+    margin-bottom: 16px;
+    .job-counts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .job-avg {
+        color: #94a3b8;
+    }
+}
+.job-filters {
+    margin-bottom: 12px;
+    gap: 10px;
+}
+.admin-select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid $admin-line;
+    background: $admin-panel;
+    color: $admin-text;
+    font: inherit;
+}
+.admin-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+.job-detail-table {
+    border-collapse: collapse;
+    width: 100%;
+    th {
+        text-align: left;
+        padding: 4px 16px 4px 0;
+        width: 190px;
+        color: #475569;
+        font-weight: 600;
+    }
+    td {
+        padding: 4px 0;
+        word-break: break-all;
+    }
+}
+.job-json {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 10px 12px;
+    border-radius: 8px;
+    max-height: 240px;
+    overflow: auto;
+    font-size: 0.8rem;
+}

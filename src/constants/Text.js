@@ -192,6 +192,7 @@ const en = {
         adminUsers: 'Admin users',
         petitions: 'All petitions',
         sessions: 'All chat sessions',
+        jobs: 'Background jobs',
         requeue: 'Run AI again',
         roleNote: 'A new role gets no screen access until its name is added to the backend and menu lists.',
         uploadDoc: 'Upload office document',
