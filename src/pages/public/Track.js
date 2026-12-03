@@ -2,13 +2,14 @@ import React, { useContext, useState } from 'react';
 import { Button, TextField } from '@mui/material';
 import { LoaderContext } from '../../contexts/LoaderContext';
 import { useNotification } from '../../contexts/NotificationContext';
-import { trackPetitionRequest } from '../../webservices/Webservice';
+import { trackPetitionRequest, trackPetitionsByEmailRequest } from '../../webservices/Webservice';
 import { dateToShowOrTime } from '../../utils/Date';
 import Text from '../../constants/Text';
 import { defaultLanguage } from '../../constants/data';
 import './public.scss';
 
-// Public tracking. Needs the petition number and the email it was submitted with; shows the status and the history.
+// Public tracking. Email plus petition number shows the status and history; email alone lists that email's petitions
+// (number, subject, status) and picking one opens its history.
 // No internal names, departments or AI details are returned by the server for this page.
 export default function Track() {
     const t = Text[defaultLanguage].track;
@@ -17,24 +18,48 @@ export default function Track() {
     const [petitionId, setPetitionId] = useState('');
     const [email, setEmail] = useState('');
     const [info, setInfo] = useState(null);
+    const [list, setList] = useState(null);
 
-    const find = () => {
+    const showError = (error) =>
+        notify({
+            type: 'ERROR',
+            message: error.message ? error.message : error,
+            title: error.title ? error.title : 'Error!!!'
+        });
+
+    const open = (id) => {
         showLoader();
-        trackPetitionRequest(Number(petitionId), email)
+        trackPetitionRequest(Number(id), email)
             .then((data) => {
                 hideLoader();
                 setInfo(data);
             })
             .catch((error) => {
-                console.error('[Track.find] track failed', petitionId, error);
+                console.error('[Track.open] track failed', id, error);
                 hideLoader();
                 setInfo(null);
-                notify({
-                    type: 'ERROR',
-                    message: error.message ? error.message : error,
-                    title: error.title ? error.title : 'Error!!!'
-                });
+                showError(error);
             });
+    };
+
+    const find = () => {
+        setInfo(null);
+        setList(null);
+        if (petitionId) {
+            open(petitionId);
+        } else {
+            showLoader();
+            trackPetitionsByEmailRequest(email)
+                .then((data) => {
+                    hideLoader();
+                    setList(data ? data : []);
+                })
+                .catch((error) => {
+                    console.error('[Track.find] list by email failed', error);
+                    hideLoader();
+                    showError(error);
+                });
+        }
     };
 
     return (
@@ -55,11 +80,35 @@ export default function Track() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                     />
-                    <Button variant="contained" disabled={!petitionId || !email} onClick={find}>
+                    <Button variant="contained" disabled={!email} onClick={find}>
                         {t.find}
                     </Button>
                 </div>
+                <p className="page-sub">{t.emailOnlyHint}</p>
             </div>
+            {list ? (
+                <div className="card track-result fade-up">
+                    {list.length === 0 ? (
+                        <p>{t.none}</p>
+                    ) : (
+                        <ul className="track-list">
+                            {list.map((p) => (
+                                <li key={p.petitionId}>
+                                    <Button
+                                        onClick={() => {
+                                            setPetitionId(String(p.petitionId));
+                                            open(p.petitionId);
+                                        }}
+                                    >
+                                        #{p.petitionId} · {p.subject || t.processing} · {p.statusName} ·{' '}
+                                        {dateToShowOrTime(p.createdDate)}
+                                    </Button>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            ) : null}
             {info ? (
                 <div className="card track-result fade-up">
                     <h3>

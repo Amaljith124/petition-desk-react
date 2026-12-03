@@ -8,7 +8,8 @@ import {
     adminGetAllRequest,
     adminCreateRequest,
     adminUpdateRequest,
-    adminOfficeUploadRequest
+    adminOfficeUploadRequest,
+    adminOfficeGetDocumentRequest
 } from '../../webservices/Webservice';
 import DataTable from '../../components/datatable/DataTable';
 import FormDialog from '../../components/formdialog/FormDialog';
@@ -32,6 +33,7 @@ export default function AdminEntity() {
     const [dialog, setDialog] = useState(null); // { mode, initial }
     const [docDialog, setDocDialog] = useState(null); // office row
     const [docText, setDocText] = useState('');
+    const [docStatus, setDocStatus] = useState('NONE');
 
     const showError = (error) =>
         notify({
@@ -98,6 +100,23 @@ export default function AdminEntity() {
             });
     };
 
+    // Loads the office's current document so the admin can read it before changing it.
+    const openDocument = (office) => {
+        showLoader();
+        adminOfficeGetDocumentRequest(office.officeId)
+            .then((doc) => {
+                hideLoader();
+                setDocText(doc.documentText || '');
+                setDocStatus(doc.documentStatus || 'NONE');
+                setDocDialog(office);
+            })
+            .catch((error) => {
+                console.error('[AdminEntity.openDocument] get document failed', office.officeId, error);
+                hideLoader();
+                showError(error);
+            });
+    };
+
     const saveDocument = () => {
         showLoader();
         adminOfficeUploadRequest(docDialog.officeId, docText)
@@ -128,10 +147,10 @@ export default function AdminEntity() {
                         size="small"
                         onClick={(e) => {
                             e.stopPropagation();
-                            setDocDialog(r);
+                            openDocument(r);
                         }}
                     >
-                        {t.officeDoc.upload}
+                        {t.officeDoc.viewEdit}
                     </Button>
                 )
             });
@@ -177,6 +196,9 @@ export default function AdminEntity() {
                         {t.admin.uploadDoc}: {docDialog ? docDialog.name : ''}
                     </DialogTitle>
                     <DialogContent>
+                        <p>
+                            {t.officeDoc.status}: <strong>{t.officeDoc[docStatus]}</strong>
+                        </p>
                         <Button component="label" variant="outlined" sx={{ mb: 2 }}>
                             {t.officeDoc.upload}
                             <input

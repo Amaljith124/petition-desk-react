@@ -72,7 +72,9 @@ const en = {
         find: 'Find petition',
         status: 'Status',
         history: 'What happened so far',
-        none: 'No petition found.'
+        none: 'No petition found.',
+        processing: 'Being read',
+        emailOnlyHint: 'Leave the number empty to list every petition submitted with this email.'
     },
     login: {
         title: 'Staff sign in',
@@ -173,6 +175,7 @@ const en = {
         title: 'Office document',
         sub: 'Sections are separated by a line containing only ---. The assistant uses this to answer questions and to choose departments.',
         upload: 'Choose a .txt or .md file',
+        viewEdit: 'View / edit',
         paste: 'Or paste the text',
         save: 'Save and generate embeddings',
         status: 'Embedding status',

@@ -10,6 +10,7 @@ const relativeUrl = {
     presignUpload: 'general/upload/presign',
     submitPetition: 'general/petition/submit',
     trackPetition: 'general/petition/track',
+    trackPetitionsByEmail: 'general/petition/track-by-email',
     chatStart: 'general/chat/start',
     chatMessage: 'general/chat/message',
     // employee
@@ -37,6 +38,7 @@ const relativeUrl = {
     adminOfficeCreate: 'admin/office/create',
     adminOfficeUpdate: 'admin/office/update',
     adminOfficeUpload: 'admin/office/upload-document',
+    adminOfficeGetDocument: 'admin/office/get-document',
     adminDepartmentGetAll: 'admin/department/get-all',
     adminDepartmentCreate: 'admin/department/create',
     adminDepartmentUpdate: 'admin/department/update',
@@ -263,3 +265,7 @@ export const adminJobGetAllRequest = (filters) =>
 export const adminJobGetSummaryRequest = () =>
     dataRequest(relativeUrl.adminJobGetSummary, {}, 'admin', 'adminJobGetSummaryRequest');
 export const adminJobGetRequest = (jobId) => dataRequest(relativeUrl.adminJobGet, { jobId }, 'admin', 'adminJobGetRequest');
+export const trackPetitionsByEmailRequest = (email) =>
+    dataRequest(relativeUrl.trackPetitionsByEmail, { email }, null, 'trackPetitionsByEmailRequest');
+export const adminOfficeGetDocumentRequest = (officeId) =>
+    dataRequest(relativeUrl.adminOfficeGetDocument, { officeId }, 'admin', 'adminOfficeGetDocumentRequest');
